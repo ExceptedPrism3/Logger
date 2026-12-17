@@ -81,6 +81,23 @@ public final class EventManager {
             register(new PortalCreationListener(plugin), plugin);
         if (data.isEnabled(LogType.PLAYER_ADVANCEMENTS))
             register(new AdvancementUnlockListener(plugin), plugin);
+        if (data.isEnabled(LogType.PLAYER_END_CRYSTAL))
+            register(new EndCrystalListener(plugin), plugin);
+        if (data.isEnabled(LogType.PLAYER_POTION)) {
+            PotionListener potionListener = new PotionListener(plugin);
+            register(potionListener, plugin);
+            PotionListener.registerLingeringIfSupported(plugin, potionListener);
+        }
+        if (data.isEnabled(LogType.PLAYER_FISH))
+            register(new FishListener(plugin), plugin);
+        if (data.isEnabled(LogType.PLAYER_RAID_TRIGGER)) {
+            try {
+                Class.forName("org.bukkit.event.raid.RaidTriggerEvent");
+                register(new RaidTriggerListener(plugin), plugin);
+            } catch (ClassNotFoundException | NoClassDefFoundError ignored) {
+                // Skipped on pre-1.14 servers
+            }
+        }
         if (VersionUtil.CURRENT.isAtLeast(1, 11, 0) && data.isEnabled(LogType.PLAYER_TOTEM_OF_UNDYING))
             register(new TotemUseListener(plugin), plugin);
         if (VersionUtil.CURRENT.isModern() && data.isEnabled(LogType.PLAYER_WOOD_STRIP))

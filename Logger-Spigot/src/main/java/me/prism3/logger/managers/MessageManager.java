@@ -27,7 +27,8 @@ public class MessageManager {
     private final Map<String, String> templateCache = new ConcurrentHashMap<>();
 
     private static final String[] BUNDLED_LANGUAGES = new String[] {
-            "en_US", "fr_fr", "es_ES", "de_DE", "it_IT", "pt_BR", "ru_RU", "zh_cn", "ja_JP", "ko_KR", "ar"
+            "en_US", "fr_fr", "es_ES", "de_DE", "it_IT", "pt_BR", "pt_PT", "ru_RU", "zh_cn", "zh_TW",
+            "ja_JP", "ko_KR", "ar", "da_DK", "eu_ES", "fa_IR", "lt_LT", "nl_NL", "ro_RO", "sv_SE", "tr_TR", "vi_VN"
     };
 
     public MessageManager(final LoggerAPI plugin) {
@@ -43,6 +44,8 @@ public class MessageManager {
             return "en_US";
         } else if (l.equalsIgnoreCase("fr") || l.equalsIgnoreCase("fr_fr") || l.equalsIgnoreCase("fr_FR") || l.equalsIgnoreCase("french")) {
             return "fr_fr";
+        } else if (l.equalsIgnoreCase("zh_tw") || l.equalsIgnoreCase("zh-tw")) {
+            return "zh_TW";
         } else if (l.equalsIgnoreCase("zh") || l.equalsIgnoreCase("zh_cn") || l.equalsIgnoreCase("zh_CN") || l.equalsIgnoreCase("chinese")) {
             return "zh_cn";
         } else if (l.equalsIgnoreCase("ar") || l.equalsIgnoreCase("ar_sa") || l.equalsIgnoreCase("ar_SA") || l.equalsIgnoreCase("arabic")) {
@@ -57,10 +60,30 @@ public class MessageManager {
             return "ja_JP";
         } else if (l.equalsIgnoreCase("ko") || l.equalsIgnoreCase("ko_kr") || l.equalsIgnoreCase("ko_KR") || l.equalsIgnoreCase("korean")) {
             return "ko_KR";
+        } else if (l.equalsIgnoreCase("pt_pt") || l.equalsIgnoreCase("pt-pt")) {
+            return "pt_PT";
         } else if (l.equalsIgnoreCase("pt") || l.equalsIgnoreCase("pt_br") || l.equalsIgnoreCase("pt_BR") || l.equalsIgnoreCase("portuguese")) {
             return "pt_BR";
         } else if (l.equalsIgnoreCase("ru") || l.equalsIgnoreCase("ru_ru") || l.equalsIgnoreCase("ru_RU") || l.equalsIgnoreCase("russian")) {
             return "ru_RU";
+        } else if (l.equalsIgnoreCase("da") || l.equalsIgnoreCase("da_dk") || l.equalsIgnoreCase("danish")) {
+            return "da_DK";
+        } else if (l.equalsIgnoreCase("eu") || l.equalsIgnoreCase("eu_es") || l.equalsIgnoreCase("basque")) {
+            return "eu_ES";
+        } else if (l.equalsIgnoreCase("fa") || l.equalsIgnoreCase("fa_ir") || l.equalsIgnoreCase("persian")) {
+            return "fa_IR";
+        } else if (l.equalsIgnoreCase("lt") || l.equalsIgnoreCase("lt_lt") || l.equalsIgnoreCase("lithuanian")) {
+            return "lt_LT";
+        } else if (l.equalsIgnoreCase("nl") || l.equalsIgnoreCase("nl_nl") || l.equalsIgnoreCase("dutch")) {
+            return "nl_NL";
+        } else if (l.equalsIgnoreCase("ro") || l.equalsIgnoreCase("ro_ro") || l.equalsIgnoreCase("romanian")) {
+            return "ro_RO";
+        } else if (l.equalsIgnoreCase("sv") || l.equalsIgnoreCase("sv_se") || l.equalsIgnoreCase("swedish")) {
+            return "sv_SE";
+        } else if (l.equalsIgnoreCase("tr") || l.equalsIgnoreCase("tr_tr") || l.equalsIgnoreCase("turkish")) {
+            return "tr_TR";
+        } else if (l.equalsIgnoreCase("vi") || l.equalsIgnoreCase("vi_vn") || l.equalsIgnoreCase("vietnamese")) {
+            return "vi_VN";
         }
         return l;
     }

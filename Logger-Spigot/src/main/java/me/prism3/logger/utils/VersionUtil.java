@@ -31,31 +31,55 @@ public final class VersionUtil implements Comparable<VersionUtil> {
     /** Parse from the CraftBukkit/CraftServer package suffix or Bukkit version. */
     private static VersionUtil parseFromPackage() {
         try {
-            String pkg = Bukkit.getServer().getClass().getPackage().getName();
-            String suffix = pkg.substring(pkg.lastIndexOf('.') + 1); // e.g. "v1_19_R3"
-            Matcher m = VERSION_PATTERN.matcher(suffix);
+            if (Bukkit.getServer() != null) {
+                String pkg = Bukkit.getServer().getClass().getPackage().getName();
+                String suffix = pkg.substring(pkg.lastIndexOf('.') + 1); // e.g. "v1_19_R3"
+                Matcher m = VERSION_PATTERN.matcher(suffix);
 
-            if (m.matches()) {
-                int ma = Integer.parseInt(m.group(1));
-                int mi = Integer.parseInt(m.group(2));
-                int rv = Integer.parseInt(m.group(3));
-                return new VersionUtil(ma, mi, rv);
-            }
-
-            // Secondary check: parse Bukkit.getBukkitVersion() e.g. "26.3-R0.1-SNAPSHOT" or "1.21.1-R0.1-SNAPSHOT"
-            String bv = Bukkit.getBukkitVersion();
-            if (bv != null) {
-                Matcher numMatcher = Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?").matcher(bv);
-                if (numMatcher.find()) {
-                    int ma = Integer.parseInt(numMatcher.group(1));
-                    int mi = Integer.parseInt(numMatcher.group(2));
-                    int rv = (numMatcher.group(3) != null) ? Integer.parseInt(numMatcher.group(3)) : 0;
+                if (m.matches()) {
+                    int ma = Integer.parseInt(m.group(1));
+                    int mi = Integer.parseInt(m.group(2));
+                    int rv = Integer.parseInt(m.group(3));
                     return new VersionUtil(ma, mi, rv);
                 }
             }
+
+            // Secondary check: parse Bukkit.getBukkitVersion() e.g. "26.4.build.70-alpha", "26.4.1", or "1.21.1-R0.1-SNAPSHOT"
+            VersionUtil parsed = parseVersionString(Bukkit.getBukkitVersion());
+            if (parsed != null) {
+                return parsed;
+            }
+
+            // Tertiary check: parse Bukkit.getVersion() e.g. "1.21.11-..." or "26.4.1-..."
+            parsed = parseVersionString(Bukkit.getVersion());
+            if (parsed != null) {
+                return parsed;
+            }
         } catch (Throwable ignored) {}
         // Fallback: assume latest known modern version
-        return new VersionUtil( Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE );
+        return new VersionUtil(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+    }
+
+    /**
+     * Parses a version string such as "1.8.8-R0.1-SNAPSHOT", "1.21.11", "26.4.build.70-alpha", or "26.4.1".
+     */
+    public static VersionUtil parseVersionString(String raw) {
+        if (raw == null || raw.isEmpty()) return null;
+        Matcher mcMatcher = Pattern.compile("MC:\\s*(\\d+)\\.(\\d+)(?:\\.(\\d+))?").matcher(raw);
+        if (mcMatcher.find()) {
+            int ma = Integer.parseInt(mcMatcher.group(1));
+            int mi = Integer.parseInt(mcMatcher.group(2));
+            int rv = (mcMatcher.group(3) != null) ? Integer.parseInt(mcMatcher.group(3)) : 0;
+            return new VersionUtil(ma, mi, rv);
+        }
+        Matcher numMatcher = Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?").matcher(raw);
+        if (numMatcher.find()) {
+            int ma = Integer.parseInt(numMatcher.group(1));
+            int mi = Integer.parseInt(numMatcher.group(2));
+            int rv = (numMatcher.group(3) != null) ? Integer.parseInt(numMatcher.group(3)) : 0;
+            return new VersionUtil(ma, mi, rv);
+        }
+        return null;
     }
 
     /** True if this server version ≥ the given target. */

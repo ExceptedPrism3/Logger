@@ -17,7 +17,8 @@ public class Messages {
     private final File dataFolder = Logger.getInstance().getFolder().toFile();
 
     private static final String[] BUNDLED_LANGUAGES = new String[] {
-            "en_US", "fr_FR", "es_ES", "de_DE", "it_IT", "pt_BR", "ru_RU", "zh_CN", "ja_JP", "ko_KR", "ar_SA"
+            "en_US", "fr_FR", "es_ES", "de_DE", "it_IT", "pt_BR", "pt_PT", "ru_RU", "zh_CN", "zh_TW",
+            "ja_JP", "ko_KR", "ar_SA", "da_DK", "eu_ES", "fa_IR", "lt_LT", "nl_NL", "ro_RO", "sv_SE", "tr_TR", "vi_VN"
     };
 
     public Messages() {
@@ -71,12 +72,23 @@ public class Messages {
             else if (chosenLang.equalsIgnoreCase("es")) chosenFile = new File(messagesDir, "es_ES.yml");
             else if (chosenLang.equalsIgnoreCase("de")) chosenFile = new File(messagesDir, "de_DE.yml");
             else if (chosenLang.equalsIgnoreCase("it")) chosenFile = new File(messagesDir, "it_IT.yml");
+            else if (chosenLang.equalsIgnoreCase("pt_pt")) chosenFile = new File(messagesDir, "pt_PT.yml");
             else if (chosenLang.equalsIgnoreCase("pt") || chosenLang.equalsIgnoreCase("pt_br")) chosenFile = new File(messagesDir, "pt_BR.yml");
             else if (chosenLang.equalsIgnoreCase("ru")) chosenFile = new File(messagesDir, "ru_RU.yml");
+            else if (chosenLang.equalsIgnoreCase("zh_tw")) chosenFile = new File(messagesDir, "zh_TW.yml");
             else if (chosenLang.equalsIgnoreCase("zh") || chosenLang.equalsIgnoreCase("zh_cn")) chosenFile = new File(messagesDir, "zh_CN.yml");
             else if (chosenLang.equalsIgnoreCase("ja") || chosenLang.equalsIgnoreCase("ja_jp")) chosenFile = new File(messagesDir, "ja_JP.yml");
             else if (chosenLang.equalsIgnoreCase("ko") || chosenLang.equalsIgnoreCase("ko_kr")) chosenFile = new File(messagesDir, "ko_KR.yml");
             else if (chosenLang.equalsIgnoreCase("ar") || chosenLang.equalsIgnoreCase("ar_sa")) chosenFile = new File(messagesDir, "ar_SA.yml");
+            else if (chosenLang.equalsIgnoreCase("da") || chosenLang.equalsIgnoreCase("da_dk")) chosenFile = new File(messagesDir, "da_DK.yml");
+            else if (chosenLang.equalsIgnoreCase("eu") || chosenLang.equalsIgnoreCase("eu_es")) chosenFile = new File(messagesDir, "eu_ES.yml");
+            else if (chosenLang.equalsIgnoreCase("fa") || chosenLang.equalsIgnoreCase("fa_ir")) chosenFile = new File(messagesDir, "fa_IR.yml");
+            else if (chosenLang.equalsIgnoreCase("lt") || chosenLang.equalsIgnoreCase("lt_lt")) chosenFile = new File(messagesDir, "lt_LT.yml");
+            else if (chosenLang.equalsIgnoreCase("nl") || chosenLang.equalsIgnoreCase("nl_nl")) chosenFile = new File(messagesDir, "nl_NL.yml");
+            else if (chosenLang.equalsIgnoreCase("ro") || chosenLang.equalsIgnoreCase("ro_ro")) chosenFile = new File(messagesDir, "ro_RO.yml");
+            else if (chosenLang.equalsIgnoreCase("sv") || chosenLang.equalsIgnoreCase("sv_se")) chosenFile = new File(messagesDir, "sv_SE.yml");
+            else if (chosenLang.equalsIgnoreCase("tr") || chosenLang.equalsIgnoreCase("tr_tr")) chosenFile = new File(messagesDir, "tr_TR.yml");
+            else if (chosenLang.equalsIgnoreCase("vi") || chosenLang.equalsIgnoreCase("vi_vn")) chosenFile = new File(messagesDir, "vi_VN.yml");
         }
 
         if (!chosenFile.exists()) {

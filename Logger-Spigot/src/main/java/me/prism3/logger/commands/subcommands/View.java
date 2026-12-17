@@ -370,9 +370,19 @@ public class View implements SubCommand {
             String act = r.data.get("action");
             if (r.data.containsKey("target_player") && r.data.get("target_player") != null) {
                 act += " " + r.data.get("target_player");
+            } else if (r.data.containsKey("explosive_type") && r.data.get("explosive_type") != null) {
+                act += " " + r.data.get("explosive_type");
+            } else if (r.data.containsKey("potion_type") && r.data.get("potion_type") != null) {
+                act += " " + r.data.get("potion_type");
+            } else if (r.data.containsKey("caught_item") && r.data.get("caught_item") != null) {
+                act += " " + r.data.get("caught_item");
+            } else if (r.data.containsKey("spear_item") && r.data.get("spear_item") != null) {
+                act += " " + r.data.get("spear_item");
             }
             return ChatColor.YELLOW + act;
         }
+        if (r.data.containsKey("bad_omen_level"))
+            return ChatColor.RED + "Raid Omen Lv." + r.data.get("bad_omen_level");
         if (r.data.containsKey("item_type"))
             return ChatColor.AQUA + r.data.get("item_type");
 
@@ -402,7 +412,8 @@ public class View implements SubCommand {
         if (type == null) return "player_chat";
         switch (type) {
             case PLAYER_CHAT: return "player_chat";
-            case PLAYER_COMMAND: return "player_command";
+            case PLAYER_COMMAND:
+            case PLAYER_COMMAND_WHITELISTED: return "player_command";
             case PLAYER_BLOCK_BREAK: return "player_block_break";
             case PLAYER_BLOCK_PLACE: return "player_block_place";
             case PLAYER_DEATH: return "player_death";
@@ -437,6 +448,15 @@ public class View implements SubCommand {
             case PLAYER_PIGLIN_BARTER: return "player_piglin_barter";
             case PLAYER_SCULK_SHRIEKER: return "player_sculk_shrieker";
             case PLAYER_CRAFTER_CRAFT: return "player_crafter_craft";
+            case PLAYER_CREATIVE_ITEM: return "player_creative_item";
+            case PLAYER_HORSE_INTERACTION: return "player_horse_interaction";
+            case PLAYER_MACE_SMASH: return "player_mace_smash";
+            case PLAYER_VAULT_UNLOCK: return "player_vault_unlock";
+            case PLAYER_END_CRYSTAL: return "player_end_crystal";
+            case PLAYER_POTION: return "player_potion";
+            case PLAYER_FISH: return "player_fish";
+            case PLAYER_SPEAR_LUNGE: return "player_spear_lunge";
+            case PLAYER_RAID_TRIGGER: return "player_raid_trigger";
             case SERVER_CONSOLE_COMMAND: return "server_console_command";
             case SERVER_RAM: return "server_ram";
             case SERVER_START: return "server_start";
@@ -445,6 +465,7 @@ public class View implements SubCommand {
             case SERVER_COMMAND_BLOCK: return "server_command_block";
             case SERVER_MANUAL_LOG: return "server_manual_log";
             case SERVER_RCON_COMMAND: return "server_rcon_command";
+            case SERVER_PLAYER_COUNT: return "server_player_count";
             case SERVER_WHITELIST: return "server_whitelist";
             default: return type.name().toLowerCase();
         }

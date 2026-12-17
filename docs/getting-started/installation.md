@@ -7,7 +7,7 @@ Installation is straightforward across all server and proxy environments thanks 
 ## Choose your Platform:
 
 * [**Bukkit / Paper / Purpur / Folia**](installation/logger-bukkit.md)
-* [**Velocity (3.x+)**](installation/logger-velocity.md)
+* [**Velocity (3.x / 4.x+)**](installation/logger-velocity.md)
 * [**BungeeCord / Waterfall / FlameCord**](installation/logger-bungeecord.md)
 
 ---

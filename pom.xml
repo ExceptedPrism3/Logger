@@ -5,7 +5,7 @@
 
     <groupId>me.prism3</groupId>
     <artifactId>logger</artifactId>
-    <version>1.8.6</version>
+    <version>1.8.7</version>
 
     <packaging>pom</packaging>
 

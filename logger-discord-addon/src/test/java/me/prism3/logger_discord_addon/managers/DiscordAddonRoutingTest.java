@@ -40,7 +40,8 @@ public class DiscordAddonRoutingTest {
                     "Chest-Interaction", "Entity-Death", "Spawn-Egg", "Portal-Creation",
                     "Advancement", "Lever-Interaction", "Villager-Trade", "Piglin-Barter",
                     "Respawn-Anchor", "Horse-Interaction", "Crafter-Craft", "Sculk-Shrieker",
-                    "Mace-Smash", "Vault-Unlock"
+                    "Mace-Smash", "Vault-Unlock", "End-Crystal", "Potion", "Fish",
+                    "Spear-Lunge", "Raid-Trigger"
             };
             for (String sec : requiredSections) {
                 assertTrue(discord.containsKey(sec), "discord.yml is missing section: Discord." + sec);
@@ -139,5 +140,135 @@ public class DiscordAddonRoutingTest {
                 "Staff event must prioritize Staff channel in bot mode");
 
         manager.shutdown();
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testEverySingleDiscordChannelEnumRoutesUniquelyWithoutCollision(@TempDir Path tempDir) throws Exception {
+        File addonDiscordYml = new File("src/main/resources/discord.yml");
+        assertTrue(addonDiscordYml.exists(), "Addon discord.yml must exist");
+
+        Map<String, Object> root;
+        try (FileInputStream in = new FileInputStream(addonDiscordYml)) {
+            root = new Yaml().load(in);
+        }
+        assertNotNull(root);
+
+        // Also check Spigot discord.yml parity if running from multi-module workspace
+        File spigotDiscordYml = new File("../Logger-Spigot/src/main/resources/discord.yml");
+        Map<String, Object> spigotRoot = null;
+        if (spigotDiscordYml.exists()) {
+            try (FileInputStream in = new FileInputStream(spigotDiscordYml)) {
+                spigotRoot = new Yaml().load(in);
+            }
+        }
+
+        Map<String, Object> discordSec = (Map<String, Object>) root.get("Discord");
+        assertNotNull(discordSec);
+        discordSec.put("Enabled", true);
+        discordSec.put("Mode", "WEBHOOK");
+
+        JDA mockJda = mock(JDA.class);
+        Map<me.prism3.logger_discord_addon.utils.enums.DiscordChannels, String> expectedWebhooks = new java.util.EnumMap<>(me.prism3.logger_discord_addon.utils.enums.DiscordChannels.class);
+        Map<me.prism3.logger_discord_addon.utils.enums.DiscordChannels, TextChannel> expectedChannels = new java.util.EnumMap<>(me.prism3.logger_discord_addon.utils.enums.DiscordChannels.class);
+
+        long snowflakeCounter = 100000000000000001L;
+        for (me.prism3.logger_discord_addon.utils.enums.DiscordChannels ch : me.prism3.logger_discord_addon.utils.enums.DiscordChannels.values()) {
+            String keyPath = ch.getKey(); // e.g., Discord.End-Crystal.Channel-ID
+            assertTrue(keyPath.endsWith(".Channel-ID"), "Unexpected key format: " + keyPath);
+            String sectionPath = keyPath.substring(0, keyPath.length() - ".Channel-ID".length());
+
+            Map<String, Object> sec = getNestedMap(root, sectionPath);
+            assertNotNull(sec, "Addon discord.yml is missing section '" + sectionPath + "' for " + ch.name());
+            assertTrue(sec.containsKey("Channel-ID"), "Addon discord.yml missing Channel-ID in " + sectionPath);
+            assertTrue(sec.containsKey("Webhook"), "Addon discord.yml missing Webhook in " + sectionPath);
+
+            if (spigotRoot != null) {
+                Map<String, Object> spigotSec = getNestedMap(spigotRoot, sectionPath);
+                assertNotNull(spigotSec, "Spigot discord.yml is missing section '" + sectionPath + "' for " + ch.name());
+                assertTrue(spigotSec.containsKey("Channel-ID"), "Spigot discord.yml missing Channel-ID in " + sectionPath);
+                assertTrue(spigotSec.containsKey("Webhook"), "Spigot discord.yml missing Webhook in " + sectionPath);
+            }
+
+            String channelId = String.valueOf(snowflakeCounter++);
+            String webhookUrl = "https://discord.com/api/webhooks/" + channelId + "/tok_" + ch.name().toLowerCase();
+            sec.put("Enable", true);
+            sec.put("Channel-ID", channelId);
+            sec.put("Webhook", webhookUrl);
+
+            TextChannel mockTc = mock(TextChannel.class, "TC_" + ch.name());
+            when(mockJda.getTextChannelById(channelId)).thenReturn(mockTc);
+
+            expectedWebhooks.put(ch, webhookUrl);
+            expectedChannels.put(ch, mockTc);
+        }
+
+        File generatedCfg = tempDir.resolve("all-events-discord.yml").toFile();
+        Files.writeString(generatedCfg.toPath(), new Yaml().dump(root));
+
+        DiscordManager manager = new DiscordManager(generatedCfg);
+        manager.init();
+        assertTrue(manager.isEnabled(), "DiscordManager in WEBHOOK mode with valid URLs must be enabled");
+
+        Method resolveWebhookForEvent = DiscordManager.class.getDeclaredMethod("resolveWebhookForEvent", String.class, String.class);
+        resolveWebhookForEvent.setAccessible(true);
+
+        Method resolveChannelForEvent = DiscordManager.class.getDeclaredMethod("resolveChannelForEvent", String.class, String.class);
+        resolveChannelForEvent.setAccessible(true);
+
+        Method getEventTitle = DiscordManager.class.getDeclaredMethod("getEventTitle", String.class, String.class);
+        getEventTitle.setAccessible(true);
+
+        Field jdaField = DiscordManager.class.getDeclaredField("jda");
+        jdaField.setAccessible(true);
+        jdaField.set(manager, mockJda);
+
+        Field configDataField = DiscordManager.class.getDeclaredField("configData");
+        configDataField.setAccessible(true);
+        Map<String, Object> loadedRoot = (Map<String, Object>) configDataField.get(manager);
+        Method cacheChannels = DiscordManager.class.getDeclaredMethod("cacheChannels", Map.class);
+        cacheChannels.setAccessible(true);
+        cacheChannels.invoke(manager, loadedRoot.get("Discord"));
+
+        for (me.prism3.logger_discord_addon.utils.enums.DiscordChannels ch : me.prism3.logger_discord_addon.utils.enums.DiscordChannels.values()) {
+            String resolvedWebhook = (String) resolveWebhookForEvent.invoke(manager, ch.name(), ch.name());
+            assertEquals(expectedWebhooks.get(ch), resolvedWebhook,
+                    "Webhook collision or missing route for event " + ch.name());
+
+            TextChannel resolvedChannel = (TextChannel) resolveChannelForEvent.invoke(manager, ch.name(), ch.name());
+            assertSame(expectedChannels.get(ch), resolvedChannel,
+                    "Bot TextChannel collision or missing route for event " + ch.name());
+
+            if (ch != me.prism3.logger_discord_addon.utils.enums.DiscordChannels.STAFF) {
+                // Staff context override check for every event
+                assertEquals(expectedWebhooks.get(me.prism3.logger_discord_addon.utils.enums.DiscordChannels.STAFF),
+                        resolveWebhookForEvent.invoke(manager, ch.name(), "STAFF"),
+                        "STAFF context failed to route to Staff webhook for " + ch.name());
+                assertSame(expectedChannels.get(me.prism3.logger_discord_addon.utils.enums.DiscordChannels.STAFF),
+                        resolveChannelForEvent.invoke(manager, ch.name(), "STAFF"),
+                        "STAFF context failed to route to Staff channel for " + ch.name());
+            }
+        }
+
+        // Verify custom embed titles for the 5 new events
+        assertEquals("End Crystal & Bed Explosion", getEventTitle.invoke(manager, "PLAYER_END_CRYSTAL", null));
+        assertEquals("Player Potion", getEventTitle.invoke(manager, "PLAYER_POTION", null));
+        assertEquals("Player Fishing", getEventTitle.invoke(manager, "PLAYER_FISH", null));
+        assertEquals("Spear Lunge Attack", getEventTitle.invoke(manager, "PLAYER_SPEAR_LUNGE", null));
+        assertEquals("Pillager Raid Trigger", getEventTitle.invoke(manager, "PLAYER_RAID_TRIGGER", null));
+
+        manager.shutdown();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> getNestedMap(Map<String, Object> root, String dottedPath) {
+        Map<String, Object> cur = root;
+        for (String part : dottedPath.split("\\.")) {
+            if (cur == null) return null;
+            Object next = cur.get(part);
+            if (!(next instanceof Map)) return null;
+            cur = (Map<String, Object>) next;
+        }
+        return cur;
     }
 }

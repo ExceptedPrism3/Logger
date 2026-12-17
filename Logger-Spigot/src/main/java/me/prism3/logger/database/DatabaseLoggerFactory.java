@@ -136,6 +136,16 @@ public class DatabaseLoggerFactory {
                 return new MaceSmashLogger(plugin);
             case PLAYER_VAULT_UNLOCK:
                 return new VaultUnlockLogger(plugin);
+            case PLAYER_END_CRYSTAL:
+                return new EndCrystalLogger(plugin);
+            case PLAYER_POTION:
+                return new PotionLogger(plugin);
+            case PLAYER_FISH:
+                return new FishLogger(plugin);
+            case PLAYER_SPEAR_LUNGE:
+                return new SpearLungeLogger(plugin);
+            case PLAYER_RAID_TRIGGER:
+                return new RaidTriggerLogger(plugin);
             case SERVER_MANUAL_LOG:
                 return new ManualLogLogger(plugin);
             case SERVER_WHITELIST:

@@ -1,3 +1,30 @@
+<-!------------------------------------------ v1.8.7 ------------------------------------------!->
+
+Additions
+    [+] Full Minecraft 26.4 & 26.4.1 ("Deep Freeze") Support: Seamless compatibility across Paper, Purpur, Folia, Spigot, Velocity 3.x & 4.x (4.4.1+), and BungeeCord / Waterfall 26.x on Java 8 through Java 25.
+    [+] End Crystal & Bed Explosion Logging (`PLAYER_END_CRYSTAL`): Tracks End Crystal placements on Obsidian/Bedrock, melee and projectile End Crystal detonations, and Nether/End bed explosions across File, Database (`player_end_crystal`), Discord Addon, `/logger view`, and Web Panel.
+    [+] Potion Brewing, Drinking & Splash Logging (`PLAYER_POTION`): Tracks potion & Ominous Bottle consumption, splash and lingering potion throws (with affected entity counts), and Brewing Stand completions across File, Database (`player_potion`), Discord Addon, `/logger view`, and Web Panel.
+    [+] Fishing Loot & Hook Logging (`PLAYER_FISH`): Tracks caught items and treasure (including stored enchantments on Enchanted Books such as Mending) and hooked entities across File, Database (`player_fish`), Discord Addon, `/logger view`, and Web Panel.
+    [+] Spear Lunge & Combat Logging (`PLAYER_SPEAR_LUNGE`): Hooks Paper 26.x's `EntityLungeEvent` alongside Spear charge strikes and kills (`WOODEN_SPEAR` through `NETHERITE_SPEAR` & `COPPER_SPEAR`) across File, Database (`player_spear_lunge`), Discord Addon, `/logger view`, and Web Panel.
+    [+] Pillager Raid Trigger Logging (`PLAYER_RAID_TRIGGER`): Tracks Bad Omen / Raid Omen village raid triggers with omen level, wave count, and raid coordinates across File, Database (`player_raid_trigger`), Discord Addon, `/logger view`, and Web Panel.
+    [+] Modern 26.x Mount Auditing (`PLAYER_HORSE_INTERACTION`): Extended mount tracking beyond `AbstractHorse` (`Horse`, `Camel`, `CamelHusk`, `Llama`, `Donkey`, `Mule`) to audit `Nautilus`, `ZombieNautilus`, and `HappyGhast` mounting, dismounting, inventory access, taming/ownership, saddles, harnesses, and Nautilus armor.
+    [+] Modern Entity Bucket Logging (`EntityBucketListener` -> `PLAYER_BUCKET_FILL`): Added `PlayerBucketEntityEvent` support on modern servers for scooping entities into buckets, including 26.2+ `SULFUR_CUBE_BUCKET`, `AXOLOTL_BUCKET`, `TADPOLE_BUCKET`, and fish buckets.
+    [+] 22 Pre-Packaged Crowdin Languages: Added automatic extraction and language-code normalization across Spigot, BungeeCord, and Velocity for 11 new community translations (`da_DK`, `eu_ES`, `fa_IR`, `lt_LT`, `nl_NL`, `pt_PT`, `ro_RO`, `sv_SE`, `tr_TR`, `vi_VN`, `zh_TW`).
+
+Fixes
+    [+] Fixed Velocity 4.x (Adventure 5.0+ / 5.2.0) `NoSuchMethodError` crash in `/loggerproxy` commands by migrating `CommandSource#sendMessage` calls away from the removed `Identity.nil()` overload while preserving Velocity 3.x backward compatibility.
+    [+] Fixed `FriendlyEnchants` failing to resolve human-readable names for renamed modern enchantments (`sharpness`, `protection`, `efficiency`, `unbreaking`, `fortune`, `power`, `infinity`, `luck_of_the_sea`, `lunge`, etc.) on Paper 1.21+ and 26.4+, and added clean Title-Case formatting for custom data-pack enchantments.
+    [+] Improved `VersionUtil` and `Logger.isSupportedVersion` to parse Paper 26.4+ build version strings (`26.4.build.x-alpha`, `26.4.1`, and future `27.x+` drops) reliably.
+
+Changes
+    [+] Expanded `DeathListener` damage-cause descriptions for 26.4 "Deep Freeze" and modern combat/environmental deaths (`FREEZE` -> "Froze to Death", `FALLING_BLOCK` -> "Squashed by a Falling Block" for falling icicles/anvils, `SONIC_BOOM`, `CAMPFIRE`, `HOT_FLOOR`, `WITHER`, `VOID`, `THORNS`, `DRAGON_BREATH`, `WORLD_BORDER`, and more).
+    [+] Enhanced `ContainerInteractionListener` to resolve entity container coordinates (e.g., `POPLAR_CHEST_BOAT`, chest minecarts) alongside block and `Shelf` tile states.
+    [+] Upgraded `velocity-api` and `bungeecord-api` (`1.21-R0.4`) dependencies and migrated proxy Maven repositories from the retired `nexus.velocitypowered.com` endpoint to `repo.papermc.io`.
+
+Web Panel (v1.0.7 — Owner & Client)
+    [+] Added full log viewer queries (`logs.php`), schema repair (`data.php`), 1-click updater (`update.php`), log retention pruning (`admin.php`), and rich UI icons/detail cards (`app.js`) for `END_CRYSTAL`, `POTION`, `FISH`, `SPEAR_LUNGE`, and `RAID_TRIGGER` across both Owner and Client Web Panels.
+    [+] Added automatic column-level `ALTER TABLE` schema evolution in `data.php` and `update.php` so previously created tables (such as legacy `player_fish` tables) acquire new columns automatically without manual SQL changes.
+
 <-!------------------------------------------ v1.8.6 ------------------------------------------!->
 
 Additions

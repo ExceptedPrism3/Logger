@@ -18,8 +18,9 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -32,23 +33,41 @@ public class DeathListener implements Listener {
     private final LoggerAPI plugin;
 
     /**
-     * A mapping of EntityDamageEvent.DamageCause to human‑readable strings.
-     * This is used to provide a more user‑friendly description of the cause of
-     * death.
+     * A mapping of EntityDamageEvent.DamageCause names to human‑readable strings,
+     * keyed by String so post-1.16 causes (e.g., FREEZE in 1.17+ / 26.4 Deep Freeze,
+     * SONIC_BOOM, KILL, WORLD_BORDER) work across 1.8 through 26.4+.
      */
-    private static final Map<EntityDamageEvent.DamageCause, String> DAMAGE_CAUSE_MAP = new EnumMap<>(
-            EntityDamageEvent.DamageCause.class);
+    private static final Map<String, String> DAMAGE_CAUSE_MAP = new HashMap<>();
     static {
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.FIRE, "Burned to Death");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.DROWNING, "Drowned");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.FALL, "Fell from a High Place");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.SUFFOCATION, "Suffocated");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.LAVA, "Burned in Lava");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.FIRE_TICK, "Burned to Death");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.PROJECTILE, "Shot");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.ENTITY_ATTACK, "Struck Down");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.ENTITY_EXPLOSION, "Blown Up");
-        DAMAGE_CAUSE_MAP.put(EntityDamageEvent.DamageCause.BLOCK_EXPLOSION, "Blown Up");
+        DAMAGE_CAUSE_MAP.put("FIRE", "Burned to Death");
+        DAMAGE_CAUSE_MAP.put("FIRE_TICK", "Burned to Death");
+        DAMAGE_CAUSE_MAP.put("CAMPFIRE", "Burned in a Campfire");
+        DAMAGE_CAUSE_MAP.put("HOT_FLOOR", "Burned on Magma");
+        DAMAGE_CAUSE_MAP.put("LAVA", "Burned in Lava");
+        DAMAGE_CAUSE_MAP.put("DROWNING", "Drowned");
+        DAMAGE_CAUSE_MAP.put("FALL", "Fell from a High Place");
+        DAMAGE_CAUSE_MAP.put("FLY_INTO_WALL", "Experienced Kinetic Energy");
+        DAMAGE_CAUSE_MAP.put("SUFFOCATION", "Suffocated");
+        DAMAGE_CAUSE_MAP.put("CRAMMING", "Squished Too Much");
+        DAMAGE_CAUSE_MAP.put("WORLD_BORDER", "Suffocated in World Border");
+        DAMAGE_CAUSE_MAP.put("PROJECTILE", "Shot");
+        DAMAGE_CAUSE_MAP.put("ENTITY_ATTACK", "Struck Down");
+        DAMAGE_CAUSE_MAP.put("ENTITY_SWEEP_ATTACK", "Struck Down");
+        DAMAGE_CAUSE_MAP.put("ENTITY_EXPLOSION", "Blown Up");
+        DAMAGE_CAUSE_MAP.put("BLOCK_EXPLOSION", "Blown Up");
+        DAMAGE_CAUSE_MAP.put("FREEZE", "Froze to Death");
+        DAMAGE_CAUSE_MAP.put("FALLING_BLOCK", "Squashed by a Falling Block");
+        DAMAGE_CAUSE_MAP.put("SONIC_BOOM", "Obliterated by Sonic Boom");
+        DAMAGE_CAUSE_MAP.put("VOID", "Fell Out of the World");
+        DAMAGE_CAUSE_MAP.put("WITHER", "Withered Away");
+        DAMAGE_CAUSE_MAP.put("MAGIC", "Killed by Magic");
+        DAMAGE_CAUSE_MAP.put("POISON", "Poisoned");
+        DAMAGE_CAUSE_MAP.put("THORNS", "Killed by Thorns");
+        DAMAGE_CAUSE_MAP.put("DRAGON_BREATH", "Roasted in Dragon Breath");
+        DAMAGE_CAUSE_MAP.put("STARVATION", "Starved to Death");
+        DAMAGE_CAUSE_MAP.put("LIGHTNING", "Struck by Lightning");
+        DAMAGE_CAUSE_MAP.put("CONTACT", "Pricked to Death");
+        DAMAGE_CAUSE_MAP.put("KILL", "Killed");
     }
 
     /**
@@ -129,8 +148,7 @@ public class DeathListener implements Listener {
             }
 
             // human‑friendly damage cause
-            final String cause = DAMAGE_CAUSE_MAP.getOrDefault(lastDamage.getCause(),
-                    lastDamage.getCause().name().toLowerCase().replace('_', ' '));
+            final String cause = formatDamageCause(lastDamage.getCause());
 
             placeholders.put("death_cause", cause);
             placeholders.put("cause", cause);
@@ -139,10 +157,7 @@ public class DeathListener implements Listener {
             placeholders.put("killer", "None");
             placeholders.put("killer_weapon", "None");
 
-            final String cause = lastDamage != null
-                    ? DAMAGE_CAUSE_MAP.getOrDefault(lastDamage.getCause(),
-                            lastDamage.getCause().name().toLowerCase().replace('_', ' '))
-                    : "Unknown";
+            final String cause = lastDamage != null ? formatDamageCause(lastDamage.getCause()) : "Unknown";
 
             placeholders.put("death_cause", cause);
             placeholders.put("cause", cause);
@@ -185,5 +200,16 @@ public class DeathListener implements Listener {
         final String ench = EnchantFormatter.format(item.getEnchantments());
 
         return ench.isEmpty() ? base : base + " (" + ench + ")";
+    }
+
+    public static String formatDamageCause(final EntityDamageEvent.DamageCause damageCause) {
+        if (damageCause == null) return "Unknown";
+        return formatDamageCauseName(damageCause.name());
+    }
+
+    public static String formatDamageCauseName(final String causeName) {
+        if (causeName == null || causeName.isEmpty()) return "Unknown";
+        final String mapped = DAMAGE_CAUSE_MAP.get(causeName.toUpperCase(Locale.ROOT));
+        return mapped != null ? mapped : causeName.toLowerCase(Locale.ROOT).replace('_', ' ');
     }
 }

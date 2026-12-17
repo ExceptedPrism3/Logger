@@ -23,7 +23,8 @@ public class MessageManager {
     private File messagesFile;
 
     private static final String[] BUNDLED_LANGUAGES = new String[] {
-            "en_US", "fr_FR", "es_ES", "de_DE", "it_IT", "pt_BR", "ru_RU", "zh_CN", "ja_JP", "ko_KR", "ar_SA"
+            "en_US", "fr_FR", "es_ES", "de_DE", "it_IT", "pt_BR", "pt_PT", "ru_RU", "zh_CN", "zh_TW",
+            "ja_JP", "ko_KR", "ar_SA", "da_DK", "eu_ES", "fa_IR", "lt_LT", "nl_NL", "ro_RO", "sv_SE", "tr_TR", "vi_VN"
     };
 
     public MessageManager(LoggerBungee plugin) {
@@ -103,12 +104,23 @@ public class MessageManager {
         if (lang.equalsIgnoreCase("es") || lang.equalsIgnoreCase("es_ES")) return new File(messagesDir, "es_ES.yml");
         if (lang.equalsIgnoreCase("de") || lang.equalsIgnoreCase("de_DE")) return new File(messagesDir, "de_DE.yml");
         if (lang.equalsIgnoreCase("it") || lang.equalsIgnoreCase("it_IT")) return new File(messagesDir, "it_IT.yml");
+        if (lang.equalsIgnoreCase("pt_PT") || lang.equalsIgnoreCase("pt_pt")) return new File(messagesDir, "pt_PT.yml");
         if (lang.equalsIgnoreCase("pt") || lang.equalsIgnoreCase("pt_BR") || lang.equalsIgnoreCase("pt_br")) return new File(messagesDir, "pt_BR.yml");
         if (lang.equalsIgnoreCase("ru") || lang.equalsIgnoreCase("ru_RU")) return new File(messagesDir, "ru_RU.yml");
+        if (lang.equalsIgnoreCase("zh_TW") || lang.equalsIgnoreCase("zh_tw")) return new File(messagesDir, "zh_TW.yml");
         if (lang.equalsIgnoreCase("zh") || lang.equalsIgnoreCase("zh_CN") || lang.equalsIgnoreCase("zh_cn")) return new File(messagesDir, "zh_CN.yml");
         if (lang.equalsIgnoreCase("ja") || lang.equalsIgnoreCase("ja_JP")) return new File(messagesDir, "ja_JP.yml");
         if (lang.equalsIgnoreCase("ko") || lang.equalsIgnoreCase("ko_KR")) return new File(messagesDir, "ko_KR.yml");
         if (lang.equalsIgnoreCase("ar") || lang.equalsIgnoreCase("ar_SA") || lang.equalsIgnoreCase("ar_sa")) return new File(messagesDir, "ar_SA.yml");
+        if (lang.equalsIgnoreCase("da") || lang.equalsIgnoreCase("da_DK")) return new File(messagesDir, "da_DK.yml");
+        if (lang.equalsIgnoreCase("eu") || lang.equalsIgnoreCase("eu_ES")) return new File(messagesDir, "eu_ES.yml");
+        if (lang.equalsIgnoreCase("fa") || lang.equalsIgnoreCase("fa_IR")) return new File(messagesDir, "fa_IR.yml");
+        if (lang.equalsIgnoreCase("lt") || lang.equalsIgnoreCase("lt_LT")) return new File(messagesDir, "lt_LT.yml");
+        if (lang.equalsIgnoreCase("nl") || lang.equalsIgnoreCase("nl_NL")) return new File(messagesDir, "nl_NL.yml");
+        if (lang.equalsIgnoreCase("ro") || lang.equalsIgnoreCase("ro_RO")) return new File(messagesDir, "ro_RO.yml");
+        if (lang.equalsIgnoreCase("sv") || lang.equalsIgnoreCase("sv_SE")) return new File(messagesDir, "sv_SE.yml");
+        if (lang.equalsIgnoreCase("tr") || lang.equalsIgnoreCase("tr_TR")) return new File(messagesDir, "tr_TR.yml");
+        if (lang.equalsIgnoreCase("vi") || lang.equalsIgnoreCase("vi_VN")) return new File(messagesDir, "vi_VN.yml");
         if (lang.equalsIgnoreCase("en") || lang.equalsIgnoreCase("en_US")) return new File(messagesDir, "en_US.yml");
 
         return file;

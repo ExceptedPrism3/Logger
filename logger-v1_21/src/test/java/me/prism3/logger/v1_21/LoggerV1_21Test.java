@@ -4,8 +4,10 @@ import me.prism3.logger.LoggerAPI;
 import me.prism3.logger.managers.LoggerManager;
 import me.prism3.logger.utils.enums.LogType;
 import me.prism3.logger.v1_21.listeners.CrafterListener;
+import me.prism3.logger.v1_21.listeners.EntityBucketListener;
 import me.prism3.logger.v1_21.listeners.MaceListener;
 import me.prism3.logger.v1_21.listeners.SculkShriekerListener;
+import me.prism3.logger.v1_21.listeners.SpearLungeListener;
 import me.prism3.logger.v1_21.listeners.VaultListener;
 import org.bukkit.GameEvent;
 import org.bukkit.Location;
@@ -147,5 +149,69 @@ public class LoggerV1_21Test {
         verify(loggerManager).logEvent(eq(LogType.PLAYER_SCULK_SHRIEKER), eq(player), mapCaptor.capture());
         Map<String, String> shriekPh = mapCaptor.getValue();
         assertEquals("3", shriekPh.get("level"));
+
+        // 5. EntityBucketListener (PlayerBucketEntityEvent -> PLAYER_BUCKET_FILL)
+        Entity capturedEntity = mock(Entity.class);
+        when(capturedEntity.getLocation()).thenReturn(loc);
+        ItemStack entityBucket = mock(ItemStack.class);
+        when(entityBucket.getType()).thenReturn(Material.AXOLOTL_BUCKET);
+
+        org.bukkit.event.player.PlayerBucketEntityEvent bucketEntityEvent = mock(org.bukkit.event.player.PlayerBucketEntityEvent.class);
+        when(bucketEntityEvent.getPlayer()).thenReturn(player);
+        when(bucketEntityEvent.getEntity()).thenReturn(capturedEntity);
+        when(bucketEntityEvent.getEntityBucket()).thenReturn(entityBucket);
+
+        EntityBucketListener entityBucketListener = new EntityBucketListener(plugin);
+        entityBucketListener.onBucketEntity(bucketEntityEvent);
+
+        verify(loggerManager).logEvent(eq(LogType.PLAYER_BUCKET_FILL), eq(player), mapCaptor.capture());
+        Map<String, String> bucketPh = mapCaptor.getValue();
+        assertEquals("AXOLOTL_BUCKET", bucketPh.get("bucket"));
+        assertEquals("250", bucketPh.get("bucket_x"));
+
+        // 6. SpearLungeListener (Paper 26.x EntityLungeEvent burst + lunge_strike / spear_kill)
+        SpearLungeListener spearListener = new SpearLungeListener(plugin);
+        spearListener.handleLungeBurst(player, 3);
+
+        verify(loggerManager).logEvent(eq(LogType.PLAYER_SPEAR_LUNGE), eq(player), mapCaptor.capture());
+        assertEquals("lunge", mapCaptor.getValue().get("action"));
+        assertEquals("3", mapCaptor.getValue().get("lunge_power"));
+        assertEquals("0.00", mapCaptor.getValue().get("damage"));
+
+        // 6b. Spear strike right after lunge burst using a mock *_SPEAR material
+        Material diamondSpearMat = mock(Material.class);
+        when(diamondSpearMat.name()).thenReturn("DIAMOND_SPEAR");
+        ItemStack spearItem = mock(ItemStack.class);
+        when(spearItem.getType()).thenReturn(diamondSpearMat);
+        when(inv.getItemInMainHand()).thenReturn(spearItem);
+
+        org.bukkit.entity.LivingEntity pillager = mock(org.bukkit.entity.LivingEntity.class);
+        when(pillager.getName()).thenReturn("Pillager");
+        when(pillager.getHealth()).thenReturn(24.0);
+
+        EntityDamageByEntityEvent spearStrikeEvent = mock(EntityDamageByEntityEvent.class);
+        when(spearStrikeEvent.getDamager()).thenReturn(player);
+        when(spearStrikeEvent.getEntity()).thenReturn(pillager);
+        when(spearStrikeEvent.getFinalDamage()).thenReturn(14.5);
+
+        spearListener.onSpearAttack(spearStrikeEvent);
+        verify(loggerManager, times(2)).logEvent(eq(LogType.PLAYER_SPEAR_LUNGE), eq(player), mapCaptor.capture());
+        Map<String, String> strikePh = mapCaptor.getValue();
+        assertEquals("lunge_strike", strikePh.get("action"));
+        assertEquals("DIAMOND_SPEAR", strikePh.get("spear_item"));
+        assertEquals("Pillager", strikePh.get("victim"));
+        assertEquals("3", strikePh.get("lunge_power"));
+        assertEquals("14.50", strikePh.get("damage"));
+
+        // 6c. Spear lethal blow -> spear_kill
+        when(pillager.getHealth()).thenReturn(10.0);
+        when(spearStrikeEvent.getFinalDamage()).thenReturn(15.0);
+        spearListener.onSpearAttack(spearStrikeEvent);
+        verify(loggerManager, times(3)).logEvent(eq(LogType.PLAYER_SPEAR_LUNGE), eq(player), mapCaptor.capture());
+        Map<String, String> killPh = mapCaptor.getValue();
+        assertEquals("spear_kill", killPh.get("action"));
+        assertEquals("DIAMOND_SPEAR", killPh.get("spear_item"));
+        assertEquals("Pillager", killPh.get("victim"));
+        assertEquals("15.00", killPh.get("damage"));
     }
 }

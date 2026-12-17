@@ -1,11 +1,11 @@
 # Logger
 ### High-Performance Asynchronous Minecraft Server & Proxy Auditing Suite
 
-[![Version](https://img.shields.io/badge/Version-1.8.6-brightgreen)](https://github.com/ExceptedPrism3/Logger/releases)
-![Java](https://img.shields.io/badge/Java-8%20|%2017%20|%2021-orange)
-![Minecraft](https://img.shields.io/badge/Minecraft-1.8%20--%2026.3+-green)
+[![Version](https://img.shields.io/badge/Version-1.8.7-brightgreen)](https://github.com/ExceptedPrism3/Logger/releases)
+![Java](https://img.shields.io/badge/Java-8%20|%2017%20|%2021%20|%2025-orange)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.8%20--%2026.4.1+-green)
 ![Folia](https://img.shields.io/badge/Folia-Supported-00D26A?logo=papermc&logoColor=white)
-![Velocity](https://img.shields.io/badge/Velocity-3.x+-blue)
+![Velocity](https://img.shields.io/badge/Velocity-3.x%20|%204.x+-blue)
 ![BungeeCord](https://img.shields.io/badge/BungeeCord-Supported-yellow)
 ![Build](https://img.shields.io/badge/Build-Maven-purple)
 
@@ -18,7 +18,7 @@
 
 **Logger** is a modular, high-throughput logging and server auditing suite designed for Spigot, Paper, Purpur, BungeeCord, Waterfall, FlameCord, and Velocity networks.
 
-Packaged as a **Universal 3-in-1 Multi-Platform JAR**, a single file (`Logger-1.8.6.jar`) runs natively on any backend Minecraft server or proxy network without separate builds or dependencies.
+Packaged as a **Universal 3-in-1 Multi-Platform JAR**, a single file (`Logger-1.8.7.jar`) runs natively on any backend Minecraft server or proxy network without separate builds or dependencies.
 
 All logging operations are executed asynchronously off the main server thread using HikariCP connection pooling, ensuring 0.00 TPS impact even on high-capacity servers.
 
@@ -27,18 +27,19 @@ All logging operations are executed asynchronously off the main server thread us
 ## ⚡ Features
 
 ### 🌐 Universal 3-in-1 Single JAR
-* **Universal Multi-Platform**: Drop `Logger-1.8.6.jar` into Spigot, Paper, Purpur, BungeeCord, Waterfall, FlameCord, or Velocity 3.x+, each platform automatically detects its native plugin descriptor (`plugin.yml`, `bungee.yml`, `velocity-plugin.json`).
+* **Universal Multi-Platform**: Drop `Logger-1.8.7.jar` into Spigot, Paper, Purpur, Folia, BungeeCord, Waterfall, FlameCord, or Velocity 3.x / 4.x+, each platform automatically detects its native plugin descriptor (`plugin.yml`, `bungee.yml`, `velocity-plugin.json`).
 * **Isolated Configurations**: Dedicated configuration and message files are extracted per platform without namespace collisions or config pollution.
 
-### 🎮 Player Auditing (35+ Event Types)
+### 🎮 Player Auditing (40+ Event Types)
 * **Chat & Commands**: Public chat, private whispers, command blocks, and executed commands with whitelist/blacklist filtering.
 * **Signs & Books**: Sign placements, live sign text edits, and Book & Quill contents.
-* **Inventories & Containers**: Chests, Barrels, Hoppers, Furnaces, and Anvil item renaming.
+* **Inventories & Containers**: Chests, Barrels, Hoppers, Furnaces, Wooden Shelves, and Anvil item renaming.
 * **Creative & NBT**: Creative menu item spawns with full NBT, lore, and custom gear capture.
-* **Mount Auditing**: Horse, Llama, and Camel interactions including ownership tracking and inventory access.
-* **Combat & Deaths**: PvP kills, death locations, killer weapons, and full inventory backups.
-* **Proxy Events**: Player connect/disconnect, server switching, kicks with reasons, and command interception.
-* **1.21+ Mechanics**: Crafter auto-crafting (`Crafter-Craft`), Mace smash attacks, Trial Chamber Vaults, Sculk Shriekers, Villager Trades, and Piglin Bartering.
+* **Mount Auditing**: Horse, Llama, Camel, Camel Husk, Nautilus, Zombie Nautilus, and Happy Ghast interactions including ownership tracking, saddles/harnesses, armor, and inventory access.
+* **Combat, Explosives & Potions**: PvP kills, End Crystal placements/detonations, Nether/End bed explosions, potion brewing/drinking/splashing, Spear Lunge bursts & kills, Mace smash attacks, death locations, modern 26.4 "Deep Freeze" causes, and full inventory backups.
+* **Fishing & Raids**: Fishing loot & Enchanted Book treasure catches (`Player-Fish`) and Pillager Raid triggers (`Raid-Trigger`) with Omen levels and wave counts.
+* **Proxy Events**: Player connect/disconnect, server switching, kicks with reasons, and command interception across Velocity 3.x/4.x and BungeeCord 26.x.
+* **1.21+ & 26.x Mechanics**: Crafter auto-crafting (`Crafter-Craft`), Mace smash attacks, Spear Lunge (`Spear-Lunge`), Trial Chamber Vaults, Sculk Shriekers, Sulfur Cube & entity buckets, Poplar wood stripping, Villager Trades, and Piglin Bartering.
 * **Staff Tracking**: Separate logs and permission tags for staff activity (`logger.staff.log` / `loggerproxy.staff.log`).
 
 ### 🖥️ Server Performance & Telemetry
@@ -54,7 +55,7 @@ All logging operations are executed asynchronously off the main server thread us
 * **Performance Indexes**: Automatically creates optimized composite indexes on `(date)` and `(player_name)` across all tables.
 
 ### 💬 Multilingual Messages & PlaceholderAPI
-* **11 Pre-Packaged Languages**: English (`en_US`), Spanish (`es_ES`), German (`de_DE`), French (`fr_FR`), Italian (`it_IT`), Portuguese (`pt_BR`), Russian (`ru_RU`), Chinese (`zh_CN`), Japanese (`ja_JP`), Korean (`ko_KR`), and Arabic (`ar_SA`).
+* **22 Pre-Packaged Languages**: English (`en_US`), Spanish (`es_ES`), German (`de_DE`), French (`fr_FR`), Italian (`it_IT`), Brazilian & European Portuguese (`pt_BR`, `pt_PT`), Russian (`ru_RU`), Simplified & Traditional Chinese (`zh_CN`, `zh_TW`), Japanese (`ja_JP`), Korean (`ko_KR`), Arabic (`ar_SA`), Dutch (`nl_NL`), Danish (`da_DK`), Basque (`eu_ES`), Persian (`fa_IR`), Lithuanian (`lt_LT`), Romanian (`ro_RO`), Swedish (`sv_SE`), Turkish (`tr_TR`), and Vietnamese (`vi_VN`).
 * **Auto-Extraction & Safe Sync**: Missing translation keys are automatically synchronized on startup and reload without overwriting existing customizations.
 * **PlaceholderAPI Support**: Full expansion placeholder support across all in-game messages, chat prefixes, and Discord alerts.
 
@@ -85,9 +86,9 @@ All logging operations are executed asynchronously off the main server thread us
 |---|---|
 | **`logger-core`** | Central HikariCP database engine, async queue workers, schema migrator, and shared models. |
 | **`logger-spigot`** | Bukkit & Spigot event listeners, config managers, and command executors. |
-| **`logger-v1_21`** | Dynamic NMS/Bukkit adapter for modern 1.21+ mechanics (Crafter, Mace, Vaults, Sculk). |
-| **`logger-paper`** | Universal multi-platform shaded release artifact for Spigot, Paper, Purpur, Bungee, and Velocity. |
-| **`logger-velocity`** | Velocity 3.x+ proxy implementation and event hooks. |
+| **`logger-v1_21`** | Dynamic NMS/Bukkit adapter for modern 1.21+ & 26.x+ mechanics (Crafter, Mace, Vaults, Sculk, Entity Buckets). |
+| **`logger-paper`** | Universal multi-platform shaded release artifact for Spigot, Paper, Purpur, Folia, Bungee, and Velocity. |
+| **`logger-velocity`** | Velocity 3.x & 4.x+ proxy implementation and event hooks. |
 | **`logger-bungee`** | BungeeCord, Waterfall, and FlameCord proxy implementation. |
 | **`logger-discord-addon`** | Standalone multi-platform Discord integration bridge (Spigot, BungeeCord, Velocity). |
 | **`logger-web-panel`** | Dedicated web dashboard and real-time log analytics interface. |
@@ -148,8 +149,8 @@ mvn clean package -DskipTests
 ```
 
 The compiled release artifacts will be placed in `releases/`:
-* `releases/Logger-1.8.6.jar` *(Universal JAR for Spigot, Paper, Purpur, BungeeCord, and Velocity)*
-* `releases/LoggerDiscordAddon-1.8.6.jar` *(Universal Discord Addon for Spigot, BungeeCord, and Velocity)*
+* `releases/Logger-1.8.7.jar` *(Universal JAR for Spigot, Paper, Purpur, Folia, BungeeCord, and Velocity)*
+* `releases/LoggerDiscordAddon-1.8.7.jar` *(Universal Discord Addon for Spigot, BungeeCord, and Velocity)*
 
 ---
 

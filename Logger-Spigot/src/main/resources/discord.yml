@@ -1,6 +1,6 @@
 # Discord Bridge Configuration for Logger Plugin [ Bukkit Version ]
 # Need Support Join the Discord Server: https://discord.gg/MfR5mcpVfX
-# Version: 1.8.6
+# Version: 1.8.7
 
 
 # Configuration for the Discord Feature
@@ -59,6 +59,9 @@ Discord:
     Channel-ID: 'CHANNEL_ID'
     Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
   Anvil:
+    Channel-ID: 'CHANNEL_ID'
+    Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+  Creative-Item:
     Channel-ID: 'CHANNEL_ID'
     Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
   Item-Pickup:
@@ -132,6 +135,21 @@ Discord:
   Vault-Unlock:
     Channel-ID: 'CHANNEL_ID'
     Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+  End-Crystal:
+    Channel-ID: 'CHANNEL_ID'
+    Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+  Potion:
+    Channel-ID: 'CHANNEL_ID'
+    Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+  Fish:
+    Channel-ID: 'CHANNEL_ID'
+    Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+  Spear-Lunge:
+    Channel-ID: 'CHANNEL_ID'
+    Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
+  Raid-Trigger:
+    Channel-ID: 'CHANNEL_ID'
+    Webhook: "https://discord.com/api/webhooks/XXXX/XXXX"
 
   # Server Side Checkers
   Server-Side:
@@ -203,4 +221,4 @@ ActivityCycling:
   Time: 30
 
 # Do not touch unless you want to reset it's content
-Discord-Version: 1.8.6
+Discord-Version: 1.8.7

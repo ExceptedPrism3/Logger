@@ -4,7 +4,6 @@ import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.command.SimpleCommand;
 import me.prism3.logger_core.utils.DumpHelper;
 import me.prism3.loggervelocity.Logger;
-import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 
@@ -29,21 +28,21 @@ public class LoggerProxyCommands implements SimpleCommand {
             Component helpMessage = LegacyComponentSerializer.legacyAmpersand().deserialize(
                     "&b&lUsage&b: /loggerproxy <&areload&8&l|&emanual&8&l|&9discord&8&l|&bdump&b>"
             );
-            sender.sendMessage(Identity.nil(), helpMessage);
+            sender.sendMessage(helpMessage);
             return;
         }
 
         // Subcommand: reload
         if (args[0].equalsIgnoreCase("reload")) {
             if (!sender.hasPermission(loggerReload) && !sender.hasPermission("loggerproxy.admin")) {
-                sender.sendMessage(Identity.nil(),
+                sender.sendMessage(
                         LegacyComponentSerializer.legacyAmpersand().deserialize(
                                 this.main.getMessages().getString("General.No-Permission").replace("%prefix%", pluginPrefix)));
                 return;
             }
             // Reload all components cleanly
             this.main.reload();
-            sender.sendMessage(Identity.nil(),
+            sender.sendMessage(
                     LegacyComponentSerializer.legacyAmpersand().deserialize(
                             this.main.getMessages().getString("General.Reload").replace("%prefix%", pluginPrefix)));
             return;
@@ -52,14 +51,14 @@ public class LoggerProxyCommands implements SimpleCommand {
         // Subcommand: manual
         if (args[0].equalsIgnoreCase("manual")) {
             if (!sender.hasPermission(loggerReload) && !sender.hasPermission("loggerproxy.admin")) {
-                sender.sendMessage(Identity.nil(),
+                sender.sendMessage(
                         LegacyComponentSerializer.legacyAmpersand().deserialize(
                                 this.main.getMessages().getString("General.No-Permission").replace("%prefix%", pluginPrefix)));
                 return;
             }
 
             if (args.length < 2) {
-                sender.sendMessage(Identity.nil(),
+                sender.sendMessage(
                         LegacyComponentSerializer.legacyAmpersand().deserialize("&cUsage: /loggerproxy manual <message...>"));
                 return;
             }
@@ -71,14 +70,14 @@ public class LoggerProxyCommands implements SimpleCommand {
 
             this.main.getLogManager().logServerEvent("Server-Side.Manual-Log", placeholders);
 
-            sender.sendMessage(Identity.nil(),
+            sender.sendMessage(
                     LegacyComponentSerializer.legacyAmpersand().deserialize(pluginPrefix + "&aManual log recorded: &f" + message));
             return;
         }
 
         // Subcommand: discord
         if (args[0].equalsIgnoreCase("discord")) {
-            sender.sendMessage(Identity.nil(),
+            sender.sendMessage(
                     LegacyComponentSerializer.legacyAmpersand().deserialize(pluginPrefix + "&bDiscord Support: &f" + discordSupportServer));
             return;
         }
@@ -86,13 +85,13 @@ public class LoggerProxyCommands implements SimpleCommand {
         // Subcommand: dump
         if (args[0].equalsIgnoreCase("dump")) {
             if (!sender.hasPermission(loggerReload) && !sender.hasPermission("loggerproxy.admin")) {
-                sender.sendMessage(Identity.nil(),
+                sender.sendMessage(
                         LegacyComponentSerializer.legacyAmpersand().deserialize(
                                 this.main.getMessages().getString("General.No-Permission").replace("%prefix%", pluginPrefix)));
                 return;
             }
 
-            sender.sendMessage(Identity.nil(),
+            sender.sendMessage(
                     LegacyComponentSerializer.legacyAmpersand().deserialize(pluginPrefix + "&7Generating dump to Pastebin..."));
 
             CompletableFuture.runAsync(() -> {
@@ -102,7 +101,7 @@ public class LoggerProxyCommands implements SimpleCommand {
                     String apiKey = DumpHelper.resolveApiKey(dataFolder, bundledEnv);
 
                     if (apiKey == null || apiKey.trim().isEmpty()) {
-                        sender.sendMessage(Identity.nil(),
+                        sender.sendMessage(
                                 LegacyComponentSerializer.legacyAmpersand().deserialize("&cPastebin API key not configured. Set PASTEBIN_API in environment variables or .env file."));
                         return;
                     }
@@ -140,15 +139,15 @@ public class LoggerProxyCommands implements SimpleCommand {
 
                     String pasteUrl = DumpHelper.postDump(apiKey, "Logger Velocity Dump", files);
                     if (pasteUrl != null && pasteUrl.startsWith("http")) {
-                        sender.sendMessage(Identity.nil(),
+                        sender.sendMessage(
                                 LegacyComponentSerializer.legacyAmpersand().deserialize(
                                         pluginPrefix + "&a" + pasteUrl + "\n&cDo not share this link with anyone!"));
                     } else {
-                        sender.sendMessage(Identity.nil(),
+                        sender.sendMessage(
                                 LegacyComponentSerializer.legacyAmpersand().deserialize("&cFailed to post to Pastebin: " + (pasteUrl != null ? pasteUrl : "unknown error")));
                     }
                 } catch (Exception e) {
-                    sender.sendMessage(Identity.nil(),
+                    sender.sendMessage(
                             LegacyComponentSerializer.legacyAmpersand().deserialize("&cFailed to create dump: " + e.getMessage()));
                 }
             });
@@ -156,7 +155,7 @@ public class LoggerProxyCommands implements SimpleCommand {
         }
 
         // If subcommand is not recognized:
-        sender.sendMessage(Identity.nil(),
+        sender.sendMessage(
                 LegacyComponentSerializer.legacyAmpersand().deserialize(
                         this.main.getMessages().getString("General.Invalid-Syntax").replace("%prefix%", pluginPrefix)));
     }

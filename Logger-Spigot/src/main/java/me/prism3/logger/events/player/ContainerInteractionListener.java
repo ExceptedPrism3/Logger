@@ -99,6 +99,7 @@ public class ContainerInteractionListener implements Listener {
         final InventoryHolder holder = inv.getHolder();
         final String type = inv.getType().name();
         final Location loc = (holder instanceof BlockState) ? ((BlockState) holder).getLocation()
+                : (holder instanceof org.bukkit.entity.Entity) ? ((org.bukkit.entity.Entity) holder).getLocation()
                 : player.getLocation();
 
         final Map<String, String> ph = PlayerManager.getPlayerManager(player).populatePlaceholders(player);

@@ -79,6 +79,11 @@ public class DatabaseManager {
         tempTables.put("player_sculk_shrieker", getPlayerSideFields() + "level INT, is_staff TINYINT(1)");
         tempTables.put("player_mace_smash", getPlayerSideFields() + "victim VARCHAR(100), fall_distance DOUBLE, damage DOUBLE, is_staff TINYINT(1)");
         tempTables.put("player_vault_unlock", getPlayerSideFields() + "vault_x INT, vault_y INT, vault_z INT, items TEXT, is_staff TINYINT(1)");
+        tempTables.put("player_end_crystal", getPlayerSideFields() + "action VARCHAR(50), explosive_type VARCHAR(50), crystal_x INT, crystal_y INT, crystal_z INT, is_staff TINYINT(1)");
+        tempTables.put("player_potion", getPlayerSideFields() + "action VARCHAR(50), potion_type VARCHAR(150), affected_count INT, potion_x INT, potion_y INT, potion_z INT, is_staff TINYINT(1)");
+        tempTables.put("player_fish", getPlayerSideFields() + "action VARCHAR(50), caught_type VARCHAR(100), caught_item VARCHAR(255), fish_x INT, fish_y INT, fish_z INT, is_staff TINYINT(1)");
+        tempTables.put("player_spear_lunge", getPlayerSideFields() + "action VARCHAR(50), spear_item VARCHAR(100), victim VARCHAR(100), lunge_power INT, damage DOUBLE, is_staff TINYINT(1)");
+        tempTables.put("player_raid_trigger", getPlayerSideFields() + "bad_omen_level INT, total_waves INT, raid_x INT, raid_y INT, raid_z INT, is_staff TINYINT(1)");
         tempTables.put("player_villager_trade", getPlayerSideFields() + "villager_profession VARCHAR(100), villager_level INT, cost_1 VARCHAR(100), cost_2 VARCHAR(100), result VARCHAR(100), is_staff TINYINT(1)");
         tempTables.put("player_piglin_barter", getPlayerSideFields() + "input VARCHAR(100), output VARCHAR(100), is_staff TINYINT(1)");
         tempTables.put("player_respawn_anchor", getPlayerSideFields() + "action VARCHAR(50), charges INT, is_staff TINYINT(1)");
@@ -268,7 +273,7 @@ public class DatabaseManager {
                 }
                 try (PreparedStatement ps = conn.prepareStatement(sql)) {
                     ps.setString(1, (serverName != null && !serverName.isEmpty()) ? serverName : "default");
-                    ps.setString(2, (pluginVersion != null && !pluginVersion.isEmpty()) ? pluginVersion : "1.8.6");
+                    ps.setString(2, (pluginVersion != null && !pluginVersion.isEmpty()) ? pluginVersion : "1.8.7");
                     ps.setInt(3, discordAddon ? 1 : 0);
                     ps.executeUpdate();
                 }

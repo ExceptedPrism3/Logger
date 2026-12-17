@@ -78,6 +78,16 @@ public enum LogType {
             "Discord.Mace-Smash"),
     PLAYER_VAULT_UNLOCK("Player Vault Unlock", "Log-Player.Vault-Unlock", "Player.Vault-Unlock",
             "Discord.Vault-Unlock"),
+    PLAYER_END_CRYSTAL("Player End Crystal", "Log-Player.End-Crystal", "Player.End-Crystal",
+            "Discord.End-Crystal"),
+    PLAYER_POTION("Player Potion", "Log-Player.Potion", "Player.Potion",
+            "Discord.Potion"),
+    PLAYER_FISH("Player Fish", "Log-Player.Fish", "Player.Fish",
+            "Discord.Fish"),
+    PLAYER_SPEAR_LUNGE("Player Spear Lunge", "Log-Player.Spear-Lunge", "Player.Spear-Lunge",
+            "Discord.Spear-Lunge"),
+    PLAYER_RAID_TRIGGER("Player Raid Trigger", "Log-Player.Raid-Trigger", "Player.Raid-Trigger",
+            "Discord.Raid-Trigger"),
 
     // Server events
     SERVER_START("Server Start", "Log-Server.Start", "Server.Start", "Discord.Server-Side.Start"),

@@ -73,5 +73,17 @@ public class LoggerVelocityTest {
         assertEquals("minigames", ph.get("to"));
         assertEquals("hub", ph.get("fromServer"));
         assertEquals("minigames", ph.get("toServer"));
+
+        // 3. LoggerProxyCommands uses Adventure 5 compatible sendMessage(Component)
+        Data.pluginPrefix = "[Logger] ";
+        Data.discordSupportServer = "https://discord.gg/MfR5mcpVfX";
+        com.velocitypowered.api.command.CommandSource sender = mock(com.velocitypowered.api.command.CommandSource.class);
+        com.velocitypowered.api.command.SimpleCommand.Invocation inv = mock(com.velocitypowered.api.command.SimpleCommand.Invocation.class);
+        when(inv.source()).thenReturn(sender);
+        when(inv.arguments()).thenReturn(new String[]{"discord"});
+
+        me.prism3.loggervelocity.commands.LoggerProxyCommands cmd = new me.prism3.loggervelocity.commands.LoggerProxyCommands();
+        cmd.execute(inv);
+        verify(sender).sendMessage(any(net.kyori.adventure.text.Component.class));
     }
 }

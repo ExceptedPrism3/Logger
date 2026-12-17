@@ -18,7 +18,7 @@ rm -f releases/Logger-*.jar releases/LoggerDiscordAddon-*.jar releases/LoggerWeb
 cp "logger-paper/target/logger-paper-${VERSION}.jar" "releases/Logger-${VERSION}.jar"
 cp "logger-discord-addon/target/logger-discord-addon-${VERSION}.jar" "releases/LoggerDiscordAddon-${VERSION}.jar"
 
-(cd logger-web-client && zip -q -r ../releases/LoggerWebPanel-1.0.6.zip index.php install.php INSTALL.md CHANGELOG.md LICENSE.md api assets -x "*.DS_Store*")
+(cd logger-web-client && zip -q -r ../releases/LoggerWebPanel-1.0.7.zip . -x "*.DS_Store*" "api/config/db.php" "api/config/discord.php" "api/config/.installed" "api/config/logs_schema_initialized.lock")
 
 echo "✅ Build Complete! Release artifacts ready in releases/:"
 ls -lh releases/

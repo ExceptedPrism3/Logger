@@ -14,7 +14,7 @@
 # Discord: Prism3#9371 | ID: 403667971089760257
 # Discord Server: https://discord.gg/MfR5mcpVfX
 # 
-# Config 1.8.6
+# Config 1.8.7
 
 
 # Language (Available: en_US, fr_FR, es_ES, de_DE, it_IT, pt_BR, ru_RU, zh_CN, ja_JP, ko_KR)
@@ -81,6 +81,11 @@ Log-Player:
   Sculk-Shrieker: true
   Mace-Smash: true
   Vault-Unlock: true
+  End-Crystal: true
+  Potion: true
+  Fish: true
+  Spear-Lunge: true
+  Raid-Trigger: true
   Registration: true
 
 # Registration requires Player-Join to be enabled
@@ -173,4 +178,4 @@ Updater:
   Auto-Config-Updater: true
 
 # Do not touch unless you want to reset it's content
-Config-Version: 1.8.6
+Config-Version: 1.8.7

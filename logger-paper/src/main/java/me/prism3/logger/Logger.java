@@ -53,7 +53,7 @@ public class Logger extends LoggerAPI {
             getDatabaseManager().initialize();
 
             String sName = this.data != null ? this.data.getServerName() : "default";
-            String ver = getDescription() != null ? getDescription().getVersion() : "1.8.6";
+            String ver = getDescription() != null ? getDescription().getVersion() : "1.8.7";
             boolean hasDiscord = getDiscordManager() != null && getDiscordManager().isEnabled();
             getDatabaseManager().updateServerStatus(sName, ver, hasDiscord);
 
@@ -86,16 +86,17 @@ public class Logger extends LoggerAPI {
                 me.prism3.logger.utils.VersionAdapter adapter = (me.prism3.logger.utils.VersionAdapter) clazz
                         .getDeclaredConstructor().newInstance();
                 adapter.registerListeners(this);
-                getLogger().info("Successfully loaded modern (1.21+ / 26.x) version adapter.");
+                getLogger().info("Successfully loaded modern (1.21+ / 26.x+) version adapter.");
             } catch (Exception e) {
                 getLogger().warning("Could not load version adapter: " + e.getMessage());
             }
         }
     }
 
-    private boolean isSupportedVersion(String version) {
+    public static boolean isSupportedVersion(String version) {
         if (version == null) return false;
-        if (version.contains("1.21") || version.contains("1.22") || version.contains("1.23") || version.contains("26.")) {
+        if (version.contains("1.21") || version.contains("1.22") || version.contains("1.23")
+                || version.contains("26.") || version.contains("27.")) {
             return true;
         }
         java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("(\\d+)\\.(\\d+)").matcher(version);
@@ -119,7 +120,7 @@ public class Logger extends LoggerAPI {
         getLogger().info("Logger has been disabled!");
         if (getDatabaseManager() != null) {
             String sName = this.data != null ? this.data.getServerName() : "default";
-            String ver = getDescription() != null ? getDescription().getVersion() : "1.8.6";
+            String ver = getDescription() != null ? getDescription().getVersion() : "1.8.7";
             getDatabaseManager().markServerOffline(sName, ver);
             getDatabaseManager().shutdown();
         }

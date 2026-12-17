@@ -49,6 +49,14 @@ public enum DiscordChannels {
     PLAYER_RESPAWN_ANCHOR("Discord.Respawn-Anchor.Channel-ID"),
     PLAYER_CRAFTER_CRAFT("Discord.Crafter-Craft.Channel-ID"),
     PLAYER_SCULK_SHRIEKER("Discord.Sculk-Shrieker.Channel-ID"),
+    PLAYER_HORSE_INTERACTION("Discord.Horse-Interaction.Channel-ID"),
+    PLAYER_MACE_SMASH("Discord.Mace-Smash.Channel-ID"),
+    PLAYER_VAULT_UNLOCK("Discord.Vault-Unlock.Channel-ID"),
+    PLAYER_END_CRYSTAL("Discord.End-Crystal.Channel-ID"),
+    PLAYER_POTION("Discord.Potion.Channel-ID"),
+    PLAYER_FISH("Discord.Fish.Channel-ID"),
+    PLAYER_SPEAR_LUNGE("Discord.Spear-Lunge.Channel-ID"),
+    PLAYER_RAID_TRIGGER("Discord.Raid-Trigger.Channel-ID"),
 
     // Server events
     SERVER_START("Discord.Server-Side.Start.Channel-ID"),

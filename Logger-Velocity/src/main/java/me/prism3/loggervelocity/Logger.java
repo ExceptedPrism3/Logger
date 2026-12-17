@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 
 import static me.prism3.loggervelocity.utils.Data.ramChecker;
 
-@Plugin(id = "logger-velocity", name = "Logger", version = "1.8.6", authors = { "prism3 & thelooter & sidna" })
+@Plugin(id = "logger-velocity", name = "Logger", version = "1.8.7", authors = { "prism3 & thelooter & sidna" })
 public class Logger implements LoggerPlatform {
 
     private static ProxyServer server;
@@ -223,9 +223,9 @@ public class Logger implements LoggerPlatform {
         if (server != null) {
             return server.getPluginManager().getPlugin("logger-velocity")
                     .flatMap(c -> c.getDescription().getVersion())
-                    .orElse("1.8.6");
+                    .orElse("1.8.7");
         }
-        return "1.8.6";
+        return "1.8.7";
     }
 
     public ConfigManager getConfig() {

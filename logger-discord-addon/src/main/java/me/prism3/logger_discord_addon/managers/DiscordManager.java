@@ -507,6 +507,34 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
             list.add("sculkshrieker");
             list.add("playersculkshrieker");
         }
+        if (norm.contains("mace")) {
+            list.add("macesmash");
+            list.add("playermacesmash");
+        }
+        if (norm.contains("vault")) {
+            list.add("vaultunlock");
+            list.add("playervaultunlock");
+        }
+        if (norm.contains("endcrystal") || norm.contains("crystal")) {
+            list.add("endcrystal");
+            list.add("playerendcrystal");
+        }
+        if (norm.contains("potion")) {
+            list.add("potion");
+            list.add("playerpotion");
+        }
+        if (norm.contains("fish")) {
+            list.add("fish");
+            list.add("playerfish");
+        }
+        if (norm.contains("spearlunge") || norm.contains("spear")) {
+            list.add("spearlunge");
+            list.add("playerspearlunge");
+        }
+        if (norm.contains("raidtrigger") || norm.contains("raid")) {
+            list.add("raidtrigger");
+            list.add("playerraidtrigger");
+        }
         if (norm.contains("commandwhitelisted")) {
             list.add("playercommandwhitelisted");
             list.add("playercommand");
@@ -797,6 +825,16 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
         if (norm.contains("anvil")) return "Anvil Interaction";
         if (norm.contains("chest") || norm.contains("container")) return "Chest Interaction";
         if (norm.contains("horse") || norm.contains("vehicle")) return "Player Horse Interaction";
+        if (norm.contains("mace")) return "Mace Smash Attack";
+        if (norm.contains("vault")) return "Trial Vault Unlock";
+        if (norm.contains("endcrystal") || norm.contains("crystal")) return "End Crystal & Bed Explosion";
+        if (norm.contains("potion")) return "Player Potion";
+        if (norm.contains("fish")) return "Player Fishing";
+        if (norm.contains("spear")) return "Spear Lunge Attack";
+        if (norm.contains("raid")) return "Pillager Raid Trigger";
+        if (norm.contains("sculk")) return "Sculk Shrieker";
+        if (norm.contains("crafter")) return "Crafter Craft";
+        if (norm.contains("creative")) return "Creative Item";
         if (norm.contains("sign")) return "Sign Interaction";
         if (norm.contains("craft")) return "Crafting";
         if (norm.contains("enchant")) return "Enchanting";
@@ -913,7 +951,7 @@ public class DiscordManager extends ListenerAdapter implements me.prism3.logger_
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                conn.setRequestProperty("User-Agent", "LoggerDiscordAddon/1.8.6");
+                conn.setRequestProperty("User-Agent", "LoggerDiscordAddon/1.8.7");
                 conn.setConnectTimeout(4000);
                 conn.setReadTimeout(4000);
                 conn.setDoOutput(true);
