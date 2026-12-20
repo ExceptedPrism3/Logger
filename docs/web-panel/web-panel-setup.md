@@ -1,6 +1,10 @@
 # Logger Web Panel Setup
 
-The **Logger Web Panel (v1.0.6)** is the official web application for Logger, allowing server administrators and staff teams to search, filter, and inspect logs in real time from any browser.
+The **Logger Web Panel (v1.0.7)** is the official web application for Logger, allowing server administrators and staff teams to search, filter, and inspect logs in real time from any browser.
+
+[![Watch the Logger Web Control Panel Showcase](../.gitbook/assets/logger-promo-poster.png)](https://github.com/ExceptedPrism3/Logger/raw/main/docs/.gitbook/assets/logger-promo-trailer.mp4)
+
+> **See it in action:** [Watch the 1080p 60fps trailer](https://github.com/ExceptedPrism3/Logger/raw/main/docs/.gitbook/assets/logger-promo-trailer.mp4) or test the [Live Demo](https://prism3.me/logger/) with key `ABCDEFGHIJKLMNOP`.
 
 ---
 
@@ -23,7 +27,7 @@ The **Logger Web Panel (v1.0.6)** is the official web application for Logger, al
 
 ## Installation Walkthrough (3-Step Setup Wizard)
 
-1. Unzip `LoggerWebPanel-1.0.6.zip` into your web server root (e.g. `/var/www/html/logger` or `/var/www/logger-web-client`).
+1. Unzip `LoggerWebPanel-1.0.7.zip` into your web server root (e.g. `/var/www/html/logger` or `/var/www/logger-web-client`).
 2. Ensure correct file permissions so the web server can write `api/config/db.php` and `api/config/.installed`:
    ```bash
    chown -R www-data:www-data /var/www/logger-web-client

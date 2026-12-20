@@ -24,6 +24,14 @@ All logging operations are executed asynchronously off the main server thread us
 
 ---
 
+## 🎬 Official Showcase Trailer
+
+[![Watch the Logger v1.8.7 & Web Control Panel Trailer](docs/.gitbook/assets/logger-promo-poster.png)](https://github.com/ExceptedPrism3/Logger/raw/main/docs/.gitbook/assets/logger-promo-trailer.mp4)
+
+> Click the preview above to watch the **32-second 1080p 60fps launch trailer** covering the Universal 3-in-1 JAR, 58+ audited events, live Discord embeds, and the optional self-hosted Web Control Panel. *(Prefer the direct link? [Play / Download MP4](https://github.com/ExceptedPrism3/Logger/raw/main/docs/.gitbook/assets/logger-promo-trailer.mp4))*
+
+---
+
 ## ⚡ Features
 
 ### 🌐 Universal 3-in-1 Single JAR

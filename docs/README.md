@@ -10,6 +10,17 @@ We are more than welcome to help you further on our [**Discord Server**](https:/
 
 ---
 
+## Official Showcase Trailer
+
+[![Watch the Logger v1.8.7 & Web Control Panel Trailer](.gitbook/assets/logger-promo-poster.png)](https://github.com/ExceptedPrism3/Logger/raw/main/docs/.gitbook/assets/logger-promo-trailer.mp4)
+
+{% hint style="success" %}
+Click the preview above to watch the **32-second 1080p 60fps showcase** featuring the Universal 3-in-1 JAR, 58+ audited events, Discord Bot & Webhook alerts, and the **Web Control Panel v1.0.7**.  
+Direct video: [**logger-promo-trailer.mp4**](https://github.com/ExceptedPrism3/Logger/raw/main/docs/.gitbook/assets/logger-promo-trailer.mp4)
+{% endhint %}
+
+---
+
 ## Key Highlights in v1.8.7
 
 * **Universal Deployment**: Drop `Logger-1.8.7.jar` on Spigot, Paper, Purpur, Folia, BungeeCord, Waterfall, FlameCord, or Velocity 3.x / 4.x+.
